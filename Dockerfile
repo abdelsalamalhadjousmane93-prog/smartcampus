@@ -1,0 +1,8 @@
+FROM python:3.12-slim
+ENV PYTHONUNBEFFERED =1
+WORKDIR /app
+COPY src/ /app/
+ARG APP_VERSION=v1
+ENV APP_VERSION=${APP_VERSION}
+EXPOSE 8080
+CMD ["python", "app.py"]

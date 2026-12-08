@@ -1,0 +1,7 @@
+apiVersion: v1
+data:
+  APP_ENV: dev
+  APP_NAME: SmartCampus
+kind: ConfigMap
+metadata:
+  name: smartcampus-config

@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: smartcampus
+  name: smartcampus
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: smartcampus
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: smartcampus
+    spec:
+      containers:
+      - image: smartcampus:v1
+        envFrom:
+        - configMapRef:
+            name: smartcampus-config
+        - secretRef:
+            name: smartcampus-secret
+        name: smartcampus
+        ports:
+        - containerPort: 8080
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 10
+        resources: {}
+status: {}
